@@ -19,7 +19,7 @@ jobs:
     env:
       TAG: ${{ inputs.tag }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0 # git-cliff needs the full history and all tags
       - name: Select the commit range of the tag
@@ -33,7 +33,7 @@ jobs:
           fi
           echo "range=${prev}..${TAG}" >> "$GITHUB_OUTPUT"
       - name: Generate release notes with git-cliff
-        uses: orhun/git-cliff-action@v4
+        uses: orhun/git-cliff-action@a9a95522b26fe6403f7bb24031f21fb573d0f5ff # v4.9.1
         with:
           config: cliff.toml
           args: --strip header ${{ steps.range.outputs.range }}
